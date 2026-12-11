@@ -14,8 +14,33 @@ export interface PreisenergiePrice {
   components: Record<string, number>;
 }
 
+const TENANT_ID = 'EykeL1N6UaSLntzWV9tqRviPRct08ZpuZaTbzTXwYWheKLuz7h';
+
+async function fetchStaticJson<T>(url: string, errorLabel: string): Promise<T[]> {
+  const response = await fetch(url);
+  if (response.status === 404) {
+    return [];
+  }
+  if (!response.ok) {
+    const errText = await response.text().catch(() => '');
+    throw new Error(`${errorLabel}: ${response.statusText} ${errText}`);
+  }
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    return [];
+  }
+  return response.json();
+}
+
 export async function fetchPreisenergiePrices(startDate: Date, endDate: Date): Promise<PreisenergiePrice[]> {
-  const tenantId = 'EykeL1N6UaSLntzWV9tqRviPRct08ZpuZaTbzTXwYWheKLuz7h';
+  if (import.meta.env.PROD) {
+    const dateKey = format(startDate, 'yyyy-MM-dd');
+    return fetchStaticJson<PreisenergiePrice>(
+      `${import.meta.env.BASE_URL}data/preisenergie/${dateKey}.json`,
+      'Failed to fetch preisenergie prices',
+    );
+  }
+
   const tariffId = '0e54e80c-7992-4da2-a957-5ef20b7cd480';
   const zipCode = '45889';
   const dsoCode = '9900221000006';
@@ -25,18 +50,9 @@ export async function fetchPreisenergiePrices(startDate: Date, endDate: Date): P
   const startStr = format(startDate, "yyyy-MM-dd'T'00:00:00'Z'");
   const endStr = format(endDate, "yyyy-MM-dd'T'00:00:00'Z'");
 
-  const targetUrl = `https://portal.preisenergie.de/dynamic-tariffs/external-api/v1/tenants/${tenantId}/tariffs/${tariffId}/prices?zip_code=${zipCode}&dso_code=${dsoCode}&city=${city}&valid_from=${startStr}&valid_to=${endStr}`;
-  const localUrl = `/api/preisenergie/dynamic-tariffs/external-api/v1/tenants/${tenantId}/tariffs/${tariffId}/prices?zip_code=${zipCode}&dso_code=${dsoCode}&city=${city}&valid_from=${startStr}&valid_to=${endStr}`;
+  const url = `/api/preisenergie/dynamic-tariffs/external-api/v1/tenants/${TENANT_ID}/tariffs/${tariffId}/prices?zip_code=${zipCode}&dso_code=${dsoCode}&city=${city}&valid_from=${startStr}&valid_to=${endStr}`;
 
-  const url = import.meta.env.PROD
-    ? `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-    : localUrl;
-
-  const response = await fetch(url, {
-    headers: {
-      'x-pe-tenant-api-key': 'fe2d30d6-bbca-4b71-b536-81520110bdf1'
-    }
-  });
+  const response = await fetch(url);
 
   if (!response.ok) {
     const errText = await response.text().catch(() => '');
@@ -47,20 +63,16 @@ export async function fetchPreisenergiePrices(startDate: Date, endDate: Date): P
 }
 
 export async function fetchAvailableTariffs(): Promise<PreisenergieTariff[]> {
-  const tenantId = 'EykeL1N6UaSLntzWV9tqRviPRct08ZpuZaTbzTXwYWheKLuz7h';
-  
-  const targetUrl = `https://portal.preisenergie.de/dynamic-tariffs/external-api/v1/tenants/${tenantId}/tariffs`;
-  const localUrl = `/api/preisenergie/dynamic-tariffs/external-api/v1/tenants/${tenantId}/tariffs`;
+  if (import.meta.env.PROD) {
+    return fetchStaticJson<PreisenergieTariff>(
+      `${import.meta.env.BASE_URL}data/preisenergie/tariffs.json`,
+      'Failed to fetch tariffs',
+    );
+  }
 
-  const url = import.meta.env.PROD
-    ? `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-    : localUrl;
+  const url = `/api/preisenergie/dynamic-tariffs/external-api/v1/tenants/${TENANT_ID}/tariffs`;
 
-  const response = await fetch(url, {
-    headers: {
-      'x-pe-tenant-api-key': 'fe2d30d6-bbca-4b71-b536-81520110bdf1'
-    }
-  });
+  const response = await fetch(url);
 
   if (!response.ok) {
     const errText = await response.text().catch(() => '');

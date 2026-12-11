@@ -1,9 +1,9 @@
+import { format } from 'date-fns';
+
 export interface EnergyPrice {
     timestamp: Date;
     price: number;
 }
-
-const API_KEY = '709036a4-0733-4934-8903-b80bba4b636b';
 
 // Helper to format Date to YYYYMMDDHH00
 const formatEntsoeDate = (date: Date): string => {
@@ -15,27 +15,37 @@ const formatEntsoeDate = (date: Date): string => {
 };
 
 export const fetchDayAheadPrices = async (targetDate: Date): Promise<EnergyPrice[]> => {
-    // Get start of the target day
-    const periodStartDate = new Date(Date.UTC(targetDate.getUTCFullYear(), targetDate.getUTCMonth(), targetDate.getUTCDate(), 0, 0, 0));
-
-    // Get end of the target day (start of next day)
-    const periodEndDate = new Date(periodStartDate);
-    periodEndDate.setUTCDate(periodEndDate.getUTCDate() + 1);
-
-    const periodStart = formatEntsoeDate(periodStartDate);
-    const periodEnd = formatEntsoeDate(periodEndDate);
-
-    // Germany (BZN DE-LU) Domain
-    const domain = '10Y1001A1001A82H';
-
-    const targetUrl = `https://web-api.tp.entsoe.eu/api?securityToken=${API_KEY}&documentType=A44&in_Domain=${domain}&out_Domain=${domain}&periodStart=${periodStart}&periodEnd=${periodEnd}`;
-
-    // Use Vite proxy in local dev, and public CORS proxy in production (since GitHub Pages is static)
-    const url = import.meta.env.PROD
-        ? `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-        : `/api/entsoe?securityToken=${API_KEY}&documentType=A44&in_Domain=${domain}&out_Domain=${domain}&periodStart=${periodStart}&periodEnd=${periodEnd}`;
-
     try {
+        if (import.meta.env.PROD) {
+            const dateKey = format(targetDate, 'yyyy-MM-dd');
+            const response = await fetch(`${import.meta.env.BASE_URL}data/entsoe/${dateKey}.xml`);
+            if (response.status === 404) {
+                return [];
+            }
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status} - ENTSO-E static data unavailable for ${dateKey}.`);
+            }
+            const textData = await response.text();
+            if (!textData.includes('<TimeSeries')) {
+                return [];
+            }
+            return parseEntsoeXml(textData);
+        }
+
+        // Get start of the target day
+        const periodStartDate = new Date(Date.UTC(targetDate.getUTCFullYear(), targetDate.getUTCMonth(), targetDate.getUTCDate(), 0, 0, 0));
+
+        // Get end of the target day (start of next day)
+        const periodEndDate = new Date(periodStartDate);
+        periodEndDate.setUTCDate(periodEndDate.getUTCDate() + 1);
+
+        const periodStart = formatEntsoeDate(periodStartDate);
+        const periodEnd = formatEntsoeDate(periodEndDate);
+
+        // Germany (BZN DE-LU) Domain
+        const domain = '10Y1001A1001A82H';
+
+        const url = `/api/entsoe?documentType=A44&in_Domain=${domain}&out_Domain=${domain}&periodStart=${periodStart}&periodEnd=${periodEnd}`;
         const response = await fetch(url);
         if (!response.ok) {
             const errorText = await response.text();

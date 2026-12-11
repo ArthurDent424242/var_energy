@@ -14,6 +14,13 @@ const DSO_CODE = '9900221000006';
 const CITY = 'Gelsenkirchen';
 
 const REQUEST_DELAY_MS = 150;
+const FETCH_TIMEOUT_MS = 20000;
+
+function parseNonNegativeInt(raw, fallback) {
+  if (raw === undefined || raw === '') return fallback;
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isNaN(parsed) ? fallback : Math.max(0, parsed);
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -98,6 +105,7 @@ async function fetchEntsoeForDate(dateStr, apiKey, outDir) {
 
   const response = await fetch(url, {
     headers: { Accept: 'application/xml, text/xml' },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -122,6 +130,7 @@ async function fetchPreisenergieTariffs(apiKey, outDir) {
       'x-pe-tenant-api-key': apiKey,
       Accept: 'application/json',
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -157,6 +166,7 @@ async function fetchPreisenergieForDate(dateStr, apiKey, outDir) {
       'x-pe-tenant-api-key': apiKey,
       Accept: 'application/json',
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -200,8 +210,8 @@ async function main() {
     process.exit(1);
   }
 
-  const daysBack = Math.max(0, Number.parseInt(process.env.DAYS_BACK ?? '30', 10) || 30);
-  const daysForward = Math.max(0, Number.parseInt(process.env.DAYS_FORWARD ?? '2', 10) || 2);
+  const daysBack = parseNonNegativeInt(process.env.DAYS_BACK, 5);
+  const daysForward = parseNonNegativeInt(process.env.DAYS_FORWARD, 2);
 
   const dataDir = path.join(ROOT_DIR, 'public', 'data');
   const entsoeDir = path.join(dataDir, 'entsoe');
@@ -219,7 +229,11 @@ async function main() {
   let preisFetched = 0;
   let preisSkipped = 0;
 
-  if (entsoeKey) {
+  const runEntsoe = async () => {
+    if (!entsoeKey) {
+      console.warn('ENTSOE_API_KEY not set; skipping ENTSO-E fetch.');
+      return;
+    }
     for (const dateStr of dates) {
       const targetPath = path.join(entsoeDir, `${dateStr}.xml`);
       if (!isRecentDate(dateStr, yesterdayStr) && fileExistsNonEmpty(targetPath)) {
@@ -234,11 +248,13 @@ async function main() {
       }
       await sleep(REQUEST_DELAY_MS);
     }
-  } else {
-    console.warn('ENTSOE_API_KEY not set; skipping ENTSO-E fetch.');
-  }
+  };
 
-  if (preisenergieKey) {
+  const runPreisenergie = async () => {
+    if (!preisenergieKey) {
+      console.warn('PREISENERGIE_API_KEY not set; skipping Preisenergie fetch.');
+      return;
+    }
     try {
       await fetchPreisenergieTariffs(preisenergieKey, preisenergieDir);
     } catch (err) {
@@ -260,9 +276,9 @@ async function main() {
       }
       await sleep(REQUEST_DELAY_MS);
     }
-  } else {
-    console.warn('PREISENERGIE_API_KEY not set; skipping Preisenergie fetch.');
-  }
+  };
+
+  await Promise.all([runEntsoe(), runPreisenergie()]);
 
   const entsoeDates = listDateFiles(entsoeDir, /^\d{4}-\d{2}-\d{2}\.xml$/);
   const preisenergieDates = listDateFiles(preisenergieDir, /^\d{4}-\d{2}-\d{2}\.json$/);

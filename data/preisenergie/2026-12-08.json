@@ -1,0 +1,458 @@
+[
+  {
+    "valid_from": "2026-12-08T00:00:00Z",
+    "valid_to": "2026-12-08T01:00:00Z",
+    "net_value": 32.26,
+    "gross_value": 38.39,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 17.582,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 6.129
+    }
+  },
+  {
+    "valid_from": "2026-12-08T01:00:00Z",
+    "valid_to": "2026-12-08T02:00:00Z",
+    "net_value": 31.328,
+    "gross_value": 37.281,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 16.65,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 5.952
+    }
+  },
+  {
+    "valid_from": "2026-12-08T02:00:00Z",
+    "valid_to": "2026-12-08T03:00:00Z",
+    "net_value": 30.516,
+    "gross_value": 36.314,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 15.838,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 5.798
+    }
+  },
+  {
+    "valid_from": "2026-12-08T03:00:00Z",
+    "valid_to": "2026-12-08T04:00:00Z",
+    "net_value": 31.247,
+    "gross_value": 37.184,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 16.569,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 5.937
+    }
+  },
+  {
+    "valid_from": "2026-12-08T04:00:00Z",
+    "valid_to": "2026-12-08T05:00:00Z",
+    "net_value": 32.109,
+    "gross_value": 38.21,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 17.431,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 6.101
+    }
+  },
+  {
+    "valid_from": "2026-12-08T05:00:00Z",
+    "valid_to": "2026-12-08T06:00:00Z",
+    "net_value": 35.28,
+    "gross_value": 41.984,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 20.602,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 6.703
+    }
+  },
+  {
+    "valid_from": "2026-12-08T06:00:00Z",
+    "valid_to": "2026-12-08T07:00:00Z",
+    "net_value": 39.361,
+    "gross_value": 46.84,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 24.683,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 7.479
+    }
+  },
+  {
+    "valid_from": "2026-12-08T07:00:00Z",
+    "valid_to": "2026-12-08T08:00:00Z",
+    "net_value": 44.112,
+    "gross_value": 52.494,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 29.434,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.381
+    }
+  },
+  {
+    "valid_from": "2026-12-08T08:00:00Z",
+    "valid_to": "2026-12-08T09:00:00Z",
+    "net_value": 45.587,
+    "gross_value": 54.249,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 30.909,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.662
+    }
+  },
+  {
+    "valid_from": "2026-12-08T09:00:00Z",
+    "valid_to": "2026-12-08T10:00:00Z",
+    "net_value": 45.709,
+    "gross_value": 54.394,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 31.031,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.685
+    }
+  },
+  {
+    "valid_from": "2026-12-08T10:00:00Z",
+    "valid_to": "2026-12-08T11:00:00Z",
+    "net_value": 44.99,
+    "gross_value": 53.538,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 30.312,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.548
+    }
+  },
+  {
+    "valid_from": "2026-12-08T11:00:00Z",
+    "valid_to": "2026-12-08T12:00:00Z",
+    "net_value": 44.601,
+    "gross_value": 53.076,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 29.923,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.474
+    }
+  },
+  {
+    "valid_from": "2026-12-08T12:00:00Z",
+    "valid_to": "2026-12-08T13:00:00Z",
+    "net_value": 44.622,
+    "gross_value": 53.101,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 29.944,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.478
+    }
+  },
+  {
+    "valid_from": "2026-12-08T13:00:00Z",
+    "valid_to": "2026-12-08T14:00:00Z",
+    "net_value": 45.778,
+    "gross_value": 54.476,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 31.1,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.698
+    }
+  },
+  {
+    "valid_from": "2026-12-08T14:00:00Z",
+    "valid_to": "2026-12-08T15:00:00Z",
+    "net_value": 47.469,
+    "gross_value": 56.488,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 32.791,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 9.019
+    }
+  },
+  {
+    "valid_from": "2026-12-08T15:00:00Z",
+    "valid_to": "2026-12-08T16:00:00Z",
+    "net_value": 48.587,
+    "gross_value": 57.819,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 33.909,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 9.232
+    }
+  },
+  {
+    "valid_from": "2026-12-08T16:00:00Z",
+    "valid_to": "2026-12-08T17:00:00Z",
+    "net_value": 49.277,
+    "gross_value": 58.64,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 34.599,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 9.363
+    }
+  },
+  {
+    "valid_from": "2026-12-08T17:00:00Z",
+    "valid_to": "2026-12-08T18:00:00Z",
+    "net_value": 50.054,
+    "gross_value": 59.565,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 35.376,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 9.51
+    }
+  },
+  {
+    "valid_from": "2026-12-08T18:00:00Z",
+    "valid_to": "2026-12-08T19:00:00Z",
+    "net_value": 48.182,
+    "gross_value": 57.337,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 33.504,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 9.155
+    }
+  },
+  {
+    "valid_from": "2026-12-08T19:00:00Z",
+    "valid_to": "2026-12-08T20:00:00Z",
+    "net_value": 45.155,
+    "gross_value": 53.735,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 30.477,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 8.58
+    }
+  },
+  {
+    "valid_from": "2026-12-08T20:00:00Z",
+    "valid_to": "2026-12-08T21:00:00Z",
+    "net_value": 40.185,
+    "gross_value": 47.821,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 25.507,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 7.635
+    }
+  },
+  {
+    "valid_from": "2026-12-08T21:00:00Z",
+    "valid_to": "2026-12-08T22:00:00Z",
+    "net_value": 37.121,
+    "gross_value": 44.174,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 22.443,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 7.053
+    }
+  },
+  {
+    "valid_from": "2026-12-08T22:00:00Z",
+    "valid_to": "2026-12-08T23:00:00Z",
+    "net_value": 35.433,
+    "gross_value": 42.166,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 20.755,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 6.732
+    }
+  },
+  {
+    "valid_from": "2026-12-08T23:00:00Z",
+    "valid_to": "2026-12-09T00:00:00Z",
+    "net_value": 35.348,
+    "gross_value": 42.064,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 20.67,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 6.716
+    }
+  }
+]

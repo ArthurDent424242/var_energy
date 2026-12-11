@@ -1,0 +1,32 @@
+[
+  {
+    "id": "0e54e80c-7992-4da2-a957-5ef20b7cd480",
+    "name": "Preisenergie Demo Dynamic Tariff",
+    "auction_id": "15b952ac-f8fb-4a01-8a93-204ef8c05c0c",
+    "subscription_type": "owner",
+    "owner_name": "Preisenergie Demo",
+    "metadata": {
+      "tariff": {},
+      "tenant": {}
+    },
+    "data_provenance": {
+      "source_class": "vendor_provided",
+      "usage_recommendation": "default"
+    }
+  },
+  {
+    "id": "7ad127c7-fb48-468b-a325-9462d691689f",
+    "name": "MaintalDynamisch",
+    "auction_id": "c9a73309-d09c-47db-b3e2-6e7fd871b108",
+    "subscription_type": "member",
+    "owner_name": "Maintal-Werke",
+    "metadata": {
+      "tariff": {},
+      "tenant": {}
+    },
+    "data_provenance": {
+      "source_class": "vendor_provided",
+      "usage_recommendation": "default"
+    }
+  }
+]

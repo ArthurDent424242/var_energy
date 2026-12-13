@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
   <Publication_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3">
-    <mRID>d88a38d4ed7f44b29a55f7390a84512e</mRID>
+    <mRID>5e947e458dfd4da3838524675bd4f82e</mRID>
     <revisionNumber>1</revisionNumber>
     <type>A44</type>
     <sender_MarketParticipant.mRID codingScheme="A01">10X1001A1001A450</sender_MarketParticipant.mRID>
     <sender_MarketParticipant.marketRole.type>A32</sender_MarketParticipant.marketRole.type>
     <receiver_MarketParticipant.mRID codingScheme="A01">10X1001A1001A450</receiver_MarketParticipant.mRID>
     <receiver_MarketParticipant.marketRole.type>A33</receiver_MarketParticipant.marketRole.type>
-    <createdDateTime>2026-12-13T04:24:45Z</createdDateTime>
+    <createdDateTime>2026-12-13T21:31:10Z</createdDateTime>
     <period.timeInterval>
       <start>2026-12-11T23:00Z</start>
       <end>2026-12-13T23:00Z</end>

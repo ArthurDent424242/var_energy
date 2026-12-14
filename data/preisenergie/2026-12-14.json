@@ -435,5 +435,24 @@
       "guarantee_of_origin": 0,
       "value_added_tax": 5.675
     }
+  },
+  {
+    "valid_from": "2026-12-14T23:00:00Z",
+    "valid_to": "2026-12-15T00:00:00Z",
+    "net_value": 27.614,
+    "gross_value": 32.861,
+    "unit": "ct/kWh",
+    "components": {
+      "auction_price": 12.936,
+      "margin": 1.672,
+      "grid_fee": 6.02,
+      "concession_levy": 1.99,
+      "kwkg_levy": 0.446,
+      "offshore_grid_levy": 0.941,
+      "special_grid_usage_surcharge": 1.559,
+      "power_tax": 2.05,
+      "guarantee_of_origin": 0,
+      "value_added_tax": 5.247
+    }
   }
 ]

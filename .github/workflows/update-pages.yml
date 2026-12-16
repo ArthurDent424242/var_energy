@@ -1,10 +1,6 @@
 name: Update Data & Deploy to GitHub Pages
 
 on:
-  schedule:
-    - cron: '15 */3 * * *'
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +21,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
 
       - name: Seed cached data from gh-pages
         run: |
